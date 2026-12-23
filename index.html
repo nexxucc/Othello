@@ -263,4 +263,25 @@ renderBoard();
 
 </script>
 
-<article ondblclick="sandbox.toggleEditor(0)" style="display:flex" id="result0"><p class="status" id="status0" style="display: inline;">[4]<br><span style="font-size:8px">2ms<span></span></span></p> <div class="output" id="output0" style="display: inline;"></div></article></div></body></html>
+<article ondblclick="sandbox.toggleEditor(0)" style="display:flex" id="result0"><p class="status" id="status0" style="display: inline;">[4]<br><span style="font-size:8px">2ms<span></span></span></p> <div class="output" id="output0" style="display: inline;"></div></article></div>  <script>
+      // Reports page views to the site owner: page, referrer, rough location and device. No cookies.
+      (function () {
+        if (navigator.webdriver) return;
+        var last, from = document.referrer;
+        function report() {
+          var path = location.pathname + location.search;
+          if (path === last) return;
+          last = path;
+          fetch('https://site-visits.vanshjain05.workers.dev/visit', {
+            method: 'POST', keepalive: true, credentials: 'omit',
+            body: JSON.stringify({ path: path, referrer: from })
+          }).catch(function () {});
+          from = location.href;
+        }
+        var push = history.pushState;
+        history.pushState = function () { push.apply(this, arguments); report(); };
+        addEventListener('popstate', report);
+        report();
+      })();
+    </script>
+  </body></html>
